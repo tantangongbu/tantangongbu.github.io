@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>탄탄 공부연구소 | 초·중·고 1:1 맞춤 과외 · 방문·온라인 화상</title>
-<meta name="description" content="탄탄 공부연구소 — 초·중·고 국어·영어·수학·사회·과학 1:1 맞춤 과외. 전국 방문 수업과 온라인 화상 수업, 무료 상담 및 모의수업, 1분 학습 성향 자가진단.">
+<meta name="description" content="탄탄 공부연구소 — 인천 부평구 산곡동·서구 신현동을 비롯한 인천 전 지역과 서울·경기·전국 광역시에서 초·중·고 국어·영어·수학·사회·과학 1:1 방문 과외와 온라인 화상 과외를 진행합니다. 무료 상담 및 모의수업, 1분 학습 성향 자가진단.">
+<meta name="keywords" content="인천 과외, 인천 부평구 과외, 부평구 산곡동 과외, 인천 서구 과외, 서구 신현동 과외, 인천 1:1 과외, 서울 과외, 경기 과외, 부산 과외, 대구 과외, 대전 과외, 광주 과외, 울산 과외, 세종 과외, 초등 과외, 중등 과외, 고등 과외, 방문 과외, 온라인 화상 과외, 국어 영어 수학 사회 과학 과외, 내신 대비, 수능 대비, 탄탄 공부연구소">
+<link rel="canonical" href="https://tantangongbu.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="탄탄 공부연구소">
 <meta property="og:locale" content="ko_KR">
@@ -77,6 +79,9 @@ ul,ol{list-style:none}
 
 .book{max-width:720px;margin:0 auto;background:var(--paper);min-height:100vh}
 @media (min-width:760px){.book{box-shadow:var(--shadow)}}
+.content{min-width:0}
+.sidebar{display:none}
+.chapter{scroll-margin-top:16px}
 
 /* ---------- 표지 ---------- */
 .cover{background:var(--navy);color:var(--cream);padding-bottom:30px}
@@ -235,6 +240,65 @@ footer{padding:44px 24px calc(34px + env(safe-area-inset-bottom));text-align:cen
 .f-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}
 .f-links a{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--rule);font-size:13.5px;font-weight:600;color:var(--ink)}
 .f-note{font-size:12.5px;color:var(--ink-soft);margin-top:14px;line-height:1.6}
+
+/* 지역별 구·동 */
+.school-area dd{line-height:1.72}
+.school-area dd b{font-weight:700;color:var(--ink)}
+.school-area dd + dd{margin-top:0}
+
+/* 좌측 고정 목차·빠른 상담 (데스크톱) */
+.sb-title{font-family:Hahmlet,serif;font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--gold-ink)}
+.toc{display:grid;gap:2px;margin-top:8px}
+.toc a{display:flex;align-items:center;gap:9px;min-height:34px;padding:6px 9px;border-radius:10px;font-size:14px;font-weight:600;line-height:1.3;color:var(--ink);transition:background .15s ease,color .15s ease}
+.toc .no{font-family:Hahmlet,serif;font-size:13px;color:var(--gold-ink);flex:none;font-variant-numeric:tabular-nums}
+.toc a:hover{background:rgba(21,35,62,.07)}
+.toc a[aria-current="true"]{background:var(--navy);color:var(--gold-on-navy)}
+.toc a[aria-current="true"] .no{color:var(--gold-btn)}
+@media (prefers-color-scheme: dark){.toc a:hover{background:rgba(255,255,255,.08)}}
+.sb-quick{display:grid;gap:8px;padding-top:14px;border-top:1px solid var(--rule)}
+.sb-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:44px;padding:9px 10px;border-radius:12px;font-size:14px;font-weight:700;line-height:1.3;text-align:center;transition:transform .12s ease-out,border-color .15s ease,color .15s ease}
+.sb-btn:active{transform:scale(.97)}
+.sb-btn.phone{background:var(--navy);color:var(--gold-on-navy)}
+.sb-btn.phone .sb-num{font-family:Hahmlet,serif;font-size:16.5px;color:#FFFFFF;margin-top:2px;font-variant-numeric:tabular-nums}
+.sb-btn.line{border:1.5px solid var(--rule);background:var(--paper);color:var(--ink)}
+.sb-btn.line:hover{border-color:var(--gold-ink);color:var(--gold-ink)}
+.sb-note{font-size:12px;line-height:1.5;color:var(--ink-soft);text-align:center}
+
+/* ---------- 데스크톱 와이드: 960px 이상 표지 2단 ---------- */
+@media (min-width:960px){
+  .book{max-width:900px}
+  .cover{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:stretch;padding-bottom:0}
+  .cover-art{min-height:560px;overflow:hidden}
+  .cover-art img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover}
+  .cover-art::after{background:linear-gradient(90deg,rgba(21,35,62,0) 56%,rgba(21,35,62,.55) 88%,var(--navy) 100%)}
+  .cover-body{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;padding:40px 38px 40px 30px}
+  .emblem{width:76px;height:76px;margin:0 0 14px}
+  h1{font-size:clamp(36px,4.4vw,50px)}
+  .cover-line{font-size:21px;margin-top:12px}
+  .cover-meta{font-size:15px;margin-top:16px}
+  .cover-cta{width:100%;gap:10px;margin-top:24px}
+  .cover-note{margin-top:14px}
+}
+
+/* ---------- 데스크톱 와이드: 1024px 이상 좌측 고정 사이드바 + 우측 본문 ---------- */
+@media (min-width:1024px){
+  .book{max-width:1160px;display:grid;grid-template-columns:284px minmax(0,1fr);align-items:start}
+  .cover{grid-column:1 / -1}
+  .cover-art{min-height:540px}
+  .cover-body{padding:52px 56px 52px 44px}
+  .emblem{width:84px;height:84px}
+  h1{font-size:clamp(44px,4.2vw,56px)}
+
+  .sidebar{display:flex;flex-direction:column;gap:14px;grid-column:1;grid-row:2;position:sticky;top:20px;align-self:start;margin:26px 0 26px 24px;padding:18px 16px 16px;background:var(--panel);border:1px solid var(--rule);border-radius:18px;max-height:calc(100vh - 40px);overflow-y:auto;scrollbar-width:thin}
+  .content{grid-column:2;grid-row:2;min-width:0}
+  .chapter{padding:38px 48px 34px;scroll-margin-top:24px}
+  .chapter.first{padding-top:40px}
+  .subjects,.diffs,.fee-split,.channels{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .subjects li:last-child{grid-column:1 / -1}
+  .grades{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .schools{gap:12px}
+  footer{padding:48px 48px 44px}
+}
 </style>
 </head>
 <body>
@@ -258,6 +322,33 @@ footer{padding:44px 24px calc(34px + env(safe-area-inset-bottom));text-align:cen
       <p class="cover-note">상담 및 모의수업은 무료입니다</p>
     </div>
   </header>
+
+  <aside class="sidebar" aria-label="목차와 빠른 상담">
+    <nav aria-label="장 목차">
+      <p class="sb-title">차례</p>
+      <ol class="toc">
+        <li><a href="#check"><span class="no">01</span>자가진단</a></li>
+        <li><a href="#class"><span class="no">02</span>수업 안내</a></li>
+        <li><a href="#subject"><span class="no">03</span>과목별 방향</a></li>
+        <li><a href="#grade"><span class="no">04</span>학년별 포인트</a></li>
+        <li><a href="#how"><span class="no">05</span>수업 진행 방식</a></li>
+        <li><a href="#diff"><span class="no">06</span>차별점</a></li>
+        <li><a href="#fee"><span class="no">07</span>수업료 안내</a></li>
+        <li><a href="#contact"><span class="no">08</span>상담 신청</a></li>
+        <li><a href="#schools"><span class="no">09</span>지역별 학교</a></li>
+        <li><a href="#faq"><span class="no">10</span>FAQ</a></li>
+      </ol>
+    </nav>
+    <div class="sb-quick">
+      <p class="sb-title">빠른 상담</p>
+      <a class="sb-btn phone" href="tel:01053799686">전화 상담<span class="sb-num">010-5379-9686</span></a>
+      <a class="sb-btn line" href="https://open.kakao.com/o/sJFhlL1i">카카오 1:1 상담</a>
+      <a class="sb-btn line" href="https://blog.naver.com/allapa">네이버 블로그</a>
+    </div>
+    <p class="sb-note">상담 및 모의수업은 무료입니다</p>
+  </aside>
+
+  <div class="content">
 
   <section class="chapter first" id="check">
     <p class="ch-no">01</p>
@@ -542,8 +633,9 @@ footer{padding:44px 24px calc(34px + env(safe-area-inset-bottom));text-align:cen
     <p class="lead">각 지역 주요 초·중·고등학교 모두 방문 및 온라인 화상 수업이 가능합니다.</p>
     <div class="schools">
       <details open>
-        <summary>인천 (서구 · 부평 · 연수/송도 · 영종 등)</summary>
+        <summary>인천 (부평구 산곡동 · 서구 신현동 · 연수/송도 · 영종 등)</summary>
         <dl class="school-body">
+          <div class="school-lv school-area"><dt>방문 수업 가능 주요 구·동</dt><dd><b>부평구</b> 산곡동 · 부평동 · 갈산동 · 청천동 · 삼산동 · 부개동 · 십정동 · 일신동<br><b>서구</b> 신현동 · 가정동 · 청라동 · 검단동 · 석남동 · 연희동 · 원당동 · 마전동 · 불로동<br><b>연수구</b> 송도동 · 연수동 · 동춘동 · 옥련동<br><b>남동구</b> 구월동 · 간석동 · 만수동 · 논현동<br><b>미추홀구</b> 주안동 · 용현동 · 학익동<br><b>계양구</b> 계산동 · 작전동 · 효성동<br><b>중구·동구·옹진군</b> 영종도(운서동 · 중산동) 외 인천 전 지역</dd></div>
           <div class="school-lv"><dt>초등학교</dt><dd>신현초 · 신현북초 · 가현초 · 청라초 · 초은초 · 해원초 · 경명초 · 심곡초 · 원당초 · 검암초</dd></div>
           <div class="school-lv"><dt>중학교</dt><dd>신현중 · 신현여중 · 청라중 · 초은중 · 해원중 · 부평중 · 부평여중 · 산곡중 · 진산중 · 신송중 · 해송중</dd></div>
           <div class="school-lv"><dt>고등학교</dt><dd>인천신현고 · 세일고 · 인천국제고 · 인천과학고 · 인천외국어고 · 부평고 · 부평여고 · 인천청라고 · 인천초은고 · 인천포스코고 · 송도고 · 연수고</dd></div>
@@ -551,8 +643,9 @@ footer{padding:44px 24px calc(34px + env(safe-area-inset-bottom));text-align:cen
       </details>
 
       <details>
-        <summary>서울 (강남 · 서초 · 송파 · 양천 · 노원 등)</summary>
+        <summary>서울 (강남 · 서초 · 송파 · 마포 · 노원 등 25개 자치구)</summary>
         <dl class="school-body">
+          <div class="school-lv school-area"><dt>방문 수업 가능 주요 구·동</dt><dd><b>강남구</b> 대치동 · 삼성동 · 역삼동 · 청담동 · 압구정동 · 도곡동 · 개포동 · 일원동<br><b>서초구</b> 반포동 · 서초동 · 방배동 · 양재동 · 잠원동 · 우면동<br><b>송파구</b> 잠실동 · 문정동 · 가락동 · 송파동 · 방이동 · 오금동<br><b>강동구</b> 천호동 · 길동 · 명일동 · 고덕동 · 암사동 · 강일동<br><b>마포구</b> 공덕동 · 상암동 · 연남동 · 합정동 · 망원동 · 성산동 · 아현동<br><b>용산구</b> 한남동 · 이태원동 · 이촌동 · 원효로동 · 청파동<br><b>성동구</b> 성수동 · 옥수동 · 행당동 · 금호동 · 왕십리동 · 마장동<br><b>광진구</b> 화양동 · 자양동 · 구의동 · 광장동 · 중곡동<br><b>동대문구</b> 전농동 · 답십리동 · 장안동 · 회기동 · 청량리동 · 이문동<br><b>중랑구</b> 면목동 · 중화동 · 상봉동 · 묵동 · 신내동<br><b>노원구</b> 상계동 · 중계동 · 하계동 · 공릉동 · 월계동<br><b>도봉구</b> 창동 · 방학동 · 쌍문동 · 도봉동<br><b>강북구</b> 미아동 · 수유동 · 번동 · 우이동<br><b>성북구</b> 길음동 · 정릉동 · 돈암동 · 동선동 · 장위동 · 석관동<br><b>은평구</b> 불광동 · 갈현동 · 응암동 · 녹번동 · 진관동 · 증산동<br><b>서대문구</b> 신촌동 · 연희동 · 홍제동 · 홍은동 · 남가좌동 · 북가좌동<br><b>종로구</b> 혜화동 · 평창동 · 부암동 · 무악동 · 종로 일대<br><b>중구</b> 명동 · 을지로 · 신당동 · 약수동 · 황학동<br><b>양천구</b> 목동 · 신월동 · 신정동<br><b>강서구</b> 화곡동 · 등촌동 · 가양동 · 염창동 · 방화동 · 마곡동<br><b>구로구</b> 구로동 · 신도림동 · 고척동 · 개봉동 · 오류동<br><b>금천구</b> 가산동 · 독산동 · 시흥동<br><b>영등포구</b> 여의도동 · 당산동 · 영등포동 · 문래동 · 신길동 · 대림동<br><b>동작구</b> 사당동 · 노량진동 · 상도동 · 흑석동 · 신대방동<br><b>관악구</b> 봉천동 · 신림동 · 남현동</dd></div>
           <div class="school-lv"><dt>초등학교</dt><dd>서울대치초 · 서울도성초 · 서울반포초 · 서울신반포초 · 서울잠신초 · 서울잠현초 · 서울목동초 · 서울신목초 · 서울중계초 · 청원초</dd></div>
           <div class="school-lv"><dt>중학교</dt><dd>대청중 · 대명중 · 휘문중 · 원촌중 · 세화여중 · 잠신중 · 잠실중 · 목운중 · 신목중 · 중계중 · 청원중 · 한영중</dd></div>
           <div class="school-lv"><dt>고등학교</dt><dd>휘문고 · 경기고 · 단대부고 · 진선여고 · 세화고 · 반포고 · 잠실고 · 보인고 · 양정고 · 목동고 · 한영외고 · 대일외고 · 명덕외고</dd></div>
@@ -562,6 +655,7 @@ footer{padding:44px 24px calc(34px + env(safe-area-inset-bottom));text-align:cen
       <details>
         <summary>경기 (분당 · 수지 · 수원 · 일산 · 평촌 등)</summary>
         <dl class="school-body">
+          <div class="school-lv school-area"><dt>방문 수업 가능 주요 구·동</dt><dd><b>수원시</b> 영통동 · 광교동 · 매탄동 · 인계동 · 정자동 · 천천동 · 호매실동 · 권선동<br><b>성남시 분당구</b> 정자동 · 서현동 · 수내동 · 판교동 · 백현동 · 야탑동<br><b>성남시 수정·중원구</b> 신흥동 · 단대동 · 성남동<br><b>용인시 수지구</b> 풍덕천동 · 상현동 · 성복동 · 죽전동<br><b>용인시 기흥구</b> 보정동 · 동백동 · 구성동<br><b>고양시 일산동구</b> 정발산동 · 마두동 · 장항동<br><b>고양시 일산서구</b> 일산동 · 주엽동 · 탄현동<br><b>고양시 덕양구</b> 화정동 · 행신동 · 삼송동<br><b>안양시</b> 평촌동 · 범계동 · 비산동 · 관양동 · 호계동<br><b>부천시</b> 중동 · 상동 · 송내동 · 심곡동 · 오정동 · 원종동<br><b>화성시</b> 동탄(반송동 · 석우동 · 청계동 · 영천동) · 봉담읍 · 향남읍<br><b>안산시</b> 고잔동 · 본오동 · 선부동 · 원곡동<br><b>남양주시</b> 별내동 · 다산동 · 평내동 · 호평동 · 화도읍<br><b>평택시</b> 비전동 · 소사동 · 고덕동 · 안중읍<br><b>시흥시</b> 정왕동 · 배곧동 · 연성동 · 능곡동<br><b>파주시</b> 운정동 · 야당동 · 교하동 · 금촌동<br><b>김포시</b> 풍무동 · 장기동 · 구래동 · 한강신도시<br><b>의정부시</b> 의정부동 · 호원동 · 신곡동 · 민락동<br><b>광명시</b> 철산동 · 하안동 · 소하동 · 일직동<br><b>하남시</b> 미사동 · 풍산동 · 덕풍동 · 감일동<br><b>군포시</b> 산본동 · 금정동 · 당정동<br><b>과천시</b> 별양동 · 원문동 · 부림동 · 갈현동<br><b>그 외 경기 전 지역</b> 오산 · 이천 · 안성 · 양주 · 구리 · 포천 등</dd></div>
           <div class="school-lv"><dt>초등학교</dt><dd>내정초 · 서현초 · 수내초 · 보평초 · 판교초 · 분당초 · 정자초 · 늘푸른초</dd></div>
           <div class="school-lv"><dt>중학교</dt><dd>내정중 · 서현중 · 수내중 · 정자중 · 수지중 · 정평중 · 손곡중 · 매탄중 · 영통중 · 백신중 · 정발중 · 평촌중 · 귀인중</dd></div>
           <div class="school-lv"><dt>고등학교</dt><dd>낙생고 · 분당고 · 서현고 · 수지고 · 풍덕고 · 죽전고 · 용인외대부고 · 수성고 · 수원고 · 유신고 · 백신고 · 정발고 · 고양국제고 · 평촌고</dd></div>
@@ -569,15 +663,16 @@ footer{padding:44px 24px calc(34px + env(safe-area-inset-bottom));text-align:cen
       </details>
 
       <details>
-        <summary>지방 광역시 (부산 · 대구 · 대전 · 광주 등)</summary>
+        <summary>지방 광역시 (부산 · 대구 · 대전 · 광주 · 울산 · 세종)</summary>
         <dl class="school-body">
+          <div class="school-lv school-area"><dt>방문 수업 가능 주요 구·동</dt><dd><b>부산</b> 해운대구(우동 · 중동 · 좌동 · 송정동) · 수영구(광안동 · 남천동) · 남구(대연동 · 용호동) · 연제구(연산동 · 거제동) · 부산진구(부전동 · 전포동) · 동래구(사직동 · 명장동) · 금정구(장전동 · 구서동) · 북구(화명동 · 덕천동) · 사하구(하단동 · 괴정동) · 기장군(정관읍)<br><b>대구</b> 수성구(범어동 · 만촌동 · 수성동) · 달서구(상인동 · 월성동 · 죽전동) · 북구(산격동 · 복현동) · 중구(동성로) · 달성군(다사읍 · 화원읍)<br><b>대전</b> 유성구(관평동 · 전민동 · 도룡동 · 노은동) · 서구(둔산동 · 월평동 · 탄방동 · 관저동) · 중구(은행동) · 동구(가양동 · 용전동) · 대덕구(법동 · 중리동)<br><b>광주</b> 광산구(수완동 · 첨단 · 운남동) · 서구(치평동 · 화정동 · 상무지구) · 북구(용봉동 · 일곡동) · 남구(봉선동) · 동구(충장로 · 계림동)<br><b>울산</b> 남구(삼산동 · 옥동 · 무거동) · 중구(성남동) · 북구(화봉동 · 송정동) · 동구(방어동 · 전하동) · 울주군(범서읍 · 언양읍)<br><b>세종</b> 한솔동 · 도담동 · 아름동 · 종촌동 · 고운동 · 보람동 · 소담동 · 대평동</dd></div>
           <div class="school-lv"><dt>초등학교</dt><dd>해운대초 · 센텀초 · 해강초 · 동백초 · 양운초</dd></div>
           <div class="school-lv"><dt>중학교</dt><dd>부산국제중 · 동래중 · 경신중 · 대륜중 · 대전둔산중 · 대전삼육중 · 봉선중 · 수완중</dd></div>
           <div class="school-lv"><dt>고등학교</dt><dd>부산국제고 · 동래고 · 해운대고 · 경신고 · 대륜고 · 대구과학고 · 대전외고 · 대전대신고 · 충남고 · 광주제일고 · 숭덕고</dd></div>
         </dl>
       </details>
     </div>
-    <p class="small">※ 표기된 학교 외에도 <strong>전국 모든 초·중·고등학교</strong> 학생의 방문 수업 및 온라인 화상 수업이 가능합니다.</p>
+    <p class="small">※ 표기된 학교·지역 외에도 <strong>전국 모든 초·중·고등학교</strong> 학생의 방문 수업 및 온라인 화상 수업이 가능합니다. 세부 동 단위 방문 가능 여부는 상담에서 확인해 드립니다.</p>
   </section>
 
   <section class="chapter" id="faq">
@@ -618,6 +713,7 @@ footer{padding:44px 24px calc(34px + env(safe-area-inset-bottom));text-align:cen
     <p class="f-note">탄탄 공부연구소 · 정식 교육기관 연계 1:1 맞춤 학습 상담 · 문의 010-5379-9686</p>
   </footer>
 
+  </div>
 </main>
 <script>
 (function(){
@@ -721,6 +817,34 @@ footer{padding:44px 24px calc(34px + env(safe-area-inset-bottom));text-align:cen
     result.hidden = true;
     scrollTo(form, 'start');
   });
+})();
+</script>
+<script>
+(function(){
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+  if (!links.length || !('IntersectionObserver' in window)) return;
+  var byId = {};
+  links.forEach(function(a){
+    var id = a.getAttribute('href').slice(1);
+    if (document.getElementById(id)) byId[id] = a;
+  });
+  var ids = Object.keys(byId);
+  if (!ids.length) return;
+  var current = null;
+  function setCurrent(id){
+    var a = byId[id];
+    if (!a || a === current) return;
+    if (current) current.removeAttribute('aria-current');
+    a.setAttribute('aria-current', 'true');
+    current = a;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (entry.isIntersecting) setCurrent(entry.target.id);
+    });
+  }, { rootMargin: '-18% 0px -72% 0px', threshold: 0 });
+  ids.forEach(function(id){ io.observe(document.getElementById(id)); });
+  setCurrent(ids[0]);
 })();
 </script>
 </body>
