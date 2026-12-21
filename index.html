@@ -186,7 +186,8 @@ h1{font-family:Hahmlet,serif;font-size:clamp(34px,10vw,46px);line-height:1.16;le
 .quiz-opts input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
 .quiz-opts label{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 14px;border-radius:999px;border:1.5px solid var(--rule);background:var(--paper);color:var(--ink);font-size:14.5px;font-weight:600;line-height:1.3;cursor:pointer;transition:transform .12s ease-out,background .15s ease,border-color .15s ease;text-align:center}
 .quiz-opts input:checked + label{background:var(--navy);border-color:var(--navy);color:var(--gold-on-navy)}
-.quiz-opts input:focus-visible + label{outline:3px solid var(--gold-btn);outline-offset:2px}
+.quiz-opts input:focus-visible + label,.quiz-opts input:focus + label{outline:3px solid var(--gold-btn);outline-offset:2px}
+.quiz-q .q-sub{font-size:12.5px;font-weight:600;color:var(--ink-soft);margin-left:2px}
 .quiz-opts label:active{transform:scale(.97)}
 .quiz-submit{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;min-height:54px;margin-top:20px;border:0;border-radius:999px;background:var(--navy);color:var(--gold-on-navy);font-family:Pretendard,system-ui,-apple-system,sans-serif;font-size:16.5px;font-weight:700;cursor:pointer;transition:transform .12s ease-out}
 .quiz-submit:active{transform:scale(.98)}
@@ -258,8 +259,93 @@ footer{padding:44px 24px calc(34px + env(safe-area-inset-bottom));text-align:cen
     </div>
   </header>
 
-  <section class="chapter first" id="class">
+  <section class="chapter first" id="check">
     <p class="ch-no">01</p>
+    <h2>1분 학습 성향 자가진단</h2>
+    <p class="lead">네 가지만 고르면, 우리 아이에게 맞는 학습 처방을 바로 보여 드립니다.</p>
+    <p class="body">로그인 없이 바로 해 볼 수 있어요. 진단 결과는 상담 전에 아이의 학습 방향을 잡는 참고 자료로 쓰입니다.</p>
+
+    <form class="quiz" id="quiz-form" novalidate>
+      <fieldset>
+        <legend class="quiz-q"><span class="q-no">01</span> 학년</legend>
+        <div class="quiz-opts">
+          <input type="radio" name="grade" id="grade-elem" value="elem">
+          <label for="grade-elem">초등</label>
+          <input type="radio" name="grade" id="grade-mid1" value="mid1">
+          <label for="grade-mid1">중1</label>
+          <input type="radio" name="grade" id="grade-mid2" value="mid2">
+          <label for="grade-mid2">중2</label>
+          <input type="radio" name="grade" id="grade-mid3" value="mid3">
+          <label for="grade-mid3">중3</label>
+          <input type="radio" name="grade" id="grade-high1" value="high1">
+          <label for="grade-high1">고1</label>
+          <input type="radio" name="grade" id="grade-high2" value="high2">
+          <label for="grade-high2">고2</label>
+          <input type="radio" name="grade" id="grade-high3" value="high3">
+          <label for="grade-high3">고3</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend class="quiz-q"><span class="q-no">02</span> 학습 고민이 있는 과목 <span class="q-sub">여러 개 선택 가능</span></legend>
+        <div class="quiz-opts">
+          <input type="checkbox" name="subject" id="subject-korean" value="korean">
+          <label for="subject-korean">국어</label>
+          <input type="checkbox" name="subject" id="subject-english" value="english">
+          <label for="subject-english">영어</label>
+          <input type="checkbox" name="subject" id="subject-math" value="math">
+          <label for="subject-math">수학</label>
+          <input type="checkbox" name="subject" id="subject-social" value="social">
+          <label for="subject-social">사회</label>
+          <input type="checkbox" name="subject" id="subject-science" value="science">
+          <label for="subject-science">과학</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend class="quiz-q"><span class="q-no">03</span> 고민 원인</legend>
+        <div class="quiz-opts">
+          <input type="radio" name="concern" id="concern-base" value="base">
+          <label for="concern-base">기초 개념·문해력 부족</label>
+          <input type="radio" name="concern" id="concern-habit" value="habit">
+          <label for="concern-habit">공부 습관·루틴 부족</label>
+          <input type="radio" name="concern" id="concern-inner" value="inner">
+          <label for="concern-inner">내신 서술형·등급 정체</label>
+          <input type="radio" name="concern" id="concern-csat" value="csat">
+          <label for="concern-csat">수능·심화 문항 대비</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend class="quiz-q"><span class="q-no">04</span> 선호하는 수업 형태</legend>
+        <div class="quiz-opts">
+          <input type="radio" name="format" id="format-visit" value="visit">
+          <label for="format-visit">방문 1:1</label>
+          <input type="radio" name="format" id="format-online" value="online">
+          <label for="format-online">온라인 화상 1:1</label>
+        </div>
+      </fieldset>
+
+      <button class="quiz-submit" type="submit">맞춤 진단 결과 보기</button>
+      <p class="quiz-hint" id="quiz-hint" role="alert"></p>
+    </form>
+
+    <div class="quiz-result" id="quiz-result" aria-live="polite" hidden>
+      <p class="r-kicker">맞춤 진단 결과</p>
+      <h3 id="quiz-title"></h3>
+      <ul id="quiz-lines"></ul>
+      <div class="quiz-cta">
+        <a class="qbtn gold" href="https://open.kakao.com/o/sJFhlL1i">카카오톡 1:1 오픈채팅으로 상담</a>
+        <a class="qbtn line" href="https://blog.naver.com/allapa">네이버 블로그에서 공부법 보기</a>
+        <a class="qbtn line" href="https://docs.google.com/forms/d/e/1FAIpQLSd_-i-weQRojq_s3xZq4eLI4HEEmimMAFO69s6iPnFCRuRF4Q/viewform">수업 상담 신청서 작성하기</a>
+      </div>
+      <p class="r-note">상담 및 모의수업은 무료입니다.</p>
+      <button class="quiz-reset" type="button" id="quiz-reset">선택 다시 하기</button>
+    </div>
+  </section>
+
+  <section class="chapter" id="class">
+    <p class="ch-no">02</p>
     <h2>수업 안내</h2>
     <p class="lead">초등부터 고등까지, 1:1로 맞춥니다.</p>
     <dl class="facts">
@@ -274,7 +360,7 @@ footer{padding:44px 24px calc(34px + env(safe-area-inset-bottom));text-align:cen
   </section>
 
   <section class="chapter" id="subject">
-    <p class="ch-no">02</p>
+    <p class="ch-no">03</p>
     <h2>과목별 방향</h2>
     <p class="lead">다섯 과목, 성적이 오르는 핵심 원리가 다릅니다.</p>
     <ul class="subjects">
@@ -307,7 +393,7 @@ footer{padding:44px 24px calc(34px + env(safe-area-inset-bottom));text-align:cen
   </section>
 
   <section class="chapter" id="grade">
-    <p class="ch-no">03</p>
+    <p class="ch-no">04</p>
     <h2>학년별 집중 포인트</h2>
     <p class="lead">시기마다 집중해야 할 과제와 키워야 할 능력이 다릅니다.</p>
     <ul class="grades">
@@ -328,7 +414,7 @@ footer{padding:44px 24px calc(34px + env(safe-area-inset-bottom));text-align:cen
   </section>
 
   <section class="chapter" id="how">
-    <p class="ch-no">04</p>
+    <p class="ch-no">05</p>
     <h2>수업 진행 방식</h2>
     <p class="lead">진단부터 약점 관리까지, 네 단계로 빈틈없이 진행합니다.</p>
     <ol class="steps">
@@ -364,7 +450,7 @@ footer{padding:44px 24px calc(34px + env(safe-area-inset-bottom));text-align:cen
   </section>
 
   <section class="chapter" id="diff">
-    <p class="ch-no">05</p>
+    <p class="ch-no">06</p>
     <h2>탄탄 공부연구소만의 차별점</h2>
     <p class="lead">그래서 탄탄 공부연구소는 다릅니다.</p>
     <div class="diffs">
@@ -384,67 +470,6 @@ footer{padding:44px 24px calc(34px + env(safe-area-inset-bottom));text-align:cen
         <h3><span class="d-no">04</span> 교육청 기준 준수 · 투명한 시작</h3>
         <p>관할 교육지원청 개인과외 교습비 기준을 준수하며, 무료 상담과 무료 모의수업으로 선생님과의 호흡을 충분히 확인한 뒤 수업을 시작할 수 있습니다.</p>
       </div>
-    </div>
-  </section>
-
-  <section class="chapter" id="check">
-    <p class="ch-no">06</p>
-    <h2>1분 학습 성향 자가진단</h2>
-    <p class="lead">세 가지만 고르면, 우리 아이에게 맞는 학습 처방을 바로 보여 드립니다.</p>
-    <p class="body">로그인 없이 바로 해 볼 수 있어요. 진단 결과는 상담 전에 아이의 학습 방향을 잡는 참고 자료로 쓰입니다.</p>
-
-    <form class="quiz" id="quiz-form" novalidate>
-      <fieldset>
-        <legend class="quiz-q"><span class="q-no">01</span> 학년</legend>
-        <div class="quiz-opts">
-          <input type="radio" name="grade" id="grade-elem" value="elem">
-          <label for="grade-elem">초등</label>
-          <input type="radio" name="grade" id="grade-mid" value="mid">
-          <label for="grade-mid">중등</label>
-          <input type="radio" name="grade" id="grade-high" value="high">
-          <label for="grade-high">고등</label>
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend class="quiz-q"><span class="q-no">02</span> 가장 큰 고민</legend>
-        <div class="quiz-opts">
-          <input type="radio" name="concern" id="concern-base" value="base">
-          <label for="concern-base">기초 개념·문해력</label>
-          <input type="radio" name="concern" id="concern-habit" value="habit">
-          <label for="concern-habit">공부 습관·루틴</label>
-          <input type="radio" name="concern" id="concern-inner" value="inner">
-          <label for="concern-inner">내신 서술형·등급</label>
-          <input type="radio" name="concern" id="concern-csat" value="csat">
-          <label for="concern-csat">수능·심화 대비</label>
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend class="quiz-q"><span class="q-no">03</span> 선호하는 수업 형태</legend>
-        <div class="quiz-opts">
-          <input type="radio" name="format" id="format-visit" value="visit">
-          <label for="format-visit">방문 1:1</label>
-          <input type="radio" name="format" id="format-online" value="online">
-          <label for="format-online">온라인 화상 1:1</label>
-        </div>
-      </fieldset>
-
-      <button class="quiz-submit" type="submit">맞춤 진단 결과 보기</button>
-      <p class="quiz-hint" id="quiz-hint" role="alert"></p>
-    </form>
-
-    <div class="quiz-result" id="quiz-result" aria-live="polite" hidden>
-      <p class="r-kicker">맞춤 진단 결과</p>
-      <h3 id="quiz-title"></h3>
-      <ul id="quiz-lines"></ul>
-      <div class="quiz-cta">
-        <a class="qbtn gold" href="https://open.kakao.com/o/sJFhlL1i">카카오톡 1:1 오픈채팅으로 상담</a>
-        <a class="qbtn line" href="https://blog.naver.com/allapa">네이버 블로그에서 공부법 보기</a>
-        <a class="qbtn line" href="https://docs.google.com/forms/d/e/1FAIpQLSd_-i-weQRojq_s3xZq4eLI4HEEmimMAFO69s6iPnFCRuRF4Q/viewform">수업 상담 신청서 작성하기</a>
-      </div>
-      <p class="r-note">상담 및 모의수업은 무료입니다.</p>
-      <button class="quiz-reset" type="button" id="quiz-reset">선택 다시 하기</button>
     </div>
   </section>
 
@@ -604,15 +629,27 @@ footer{padding:44px 24px calc(34px + env(safe-area-inset-bottom));text-align:cen
   var resetBtn = document.getElementById('quiz-reset');
 
   var GRADE = {
-    elem: { label: '초등', line: '초등 단계: 정해진 시간에 스스로 책상에 앉는 공부 습관과 문제를 끝까지 읽는 기초 문해력, 학년이 올라가도 흔들리지 않는 연산·기초 개념의 빈틈을 먼저 채웁니다.' },
-    mid: { label: '중등', line: '중등 단계: 첫 지필고사와 수행평가를 대비해 과목별 노트 정리·오답 분석법을 몸에 익히고, 시험 기간 집중 대비와 고교 진학을 겨냥한 기초 체력을 다집니다.' },
-    high: { label: '고등', line: '고등 단계: 내신과 모의고사·수능을 함께 보며 등급을 가르는 고난도 문항, 서술형 감점 방지, 실전 시간 배분으로 목표 성적을 끌어올립니다.' }
+    elem: { label: '초등', line: '초등 핵심 과제: 정해진 시간에 스스로 책상에 앉는 공부 습관과 문제를 끝까지 읽는 기초 문해력, 학년이 올라가도 흔들리지 않는 연산·기초 개념의 빈틈을 먼저 채워 중등 학습을 준비합니다.' },
+    mid1: { label: '중1', line: '중1 핵심 과제: 자유학기에서 지필고사로 넘어가는 시기인 만큼, 과목별 노트 정리·오답 분석법을 몸에 익히고 매일 복습하는 기본 루틴을 잡아 첫 내신에 대비합니다.' },
+    mid2: { label: '중2', line: '중2 핵심 과제: 학습 난도가 본격적으로 오르는 시기로, 과목별 학습 구조화와 첫 내신 서술형·수행평가 관리, 고난도 응용 문제 대비를 시작합니다.' },
+    mid3: { label: '중3', line: '중3 핵심 과제: 내신과 고교 진학을 함께 준비하는 시기로, 중등 심화·고난도 문항과 서술형 감점 방지에 집중하고 고교 과정의 기초 체력을 다집니다.' },
+    high1: { label: '고1', line: '고1 핵심 과제: 고교학점제와 내신 5등급제의 첫 시험에서 과목별 학습 방향을 바로잡고, 통합형 수능의 기본 독해·개념·어휘력을 다집니다.' },
+    high2: { label: '고2', line: '고2 핵심 과제: 내신과 모의고사의 격차가 벌어지기 쉬운 시기로, 취약 단원을 원인별로 보완하며 수능 선택 과목과 주간 학습량을 현실적으로 조정합니다.' },
+    high3: { label: '고3', line: '고3 핵심 과제: 내신·모의고사·수능을 동시에 관리하며 고난도 문항 풀이 전략과 실전 시간 배분, 수능 직전 약점 보완에 집중합니다.' }
+  };
+  var SUBJECT_ORDER = ['korean', 'english', 'math', 'social', 'science'];
+  var SUBJECTS = {
+    korean: { label: '국어', line: '국어 포인트: 문단의 핵심어와 연결어를 표시하며 지문 구조를 스스로 정리하고, 문학 갈래별 감상 원리와 선지 근거 찾기, 화법·작문·언어의 시험 포인트까지 챙깁니다.' },
+    english: { label: '영어', line: '영어 포인트: 주어·동사·수식어 단위로 문장을 정확히 끊어 읽어 해석 정확도를 높이고, 문맥 속 어휘·빈출 어법과 학교 기출 유형의 조건부 영작·서술형까지 대비합니다.' },
+    math: { label: '수학', line: '수학 포인트: 공식을 외우기 전에 ‘왜 이 풀이를 선택하는지’ 원리부터 짚고, 대표 유형을 완벽히 익힌 뒤 응용·심화 문항으로 넓히며 오답을 계산·개념·풀이 막힘으로 나눠 관리합니다.' },
+    social: { label: '사회', line: '사회 포인트: 단순 암기 대신 시대·공간·사회 현상의 인과관계로 이해하고, 시험 변별력을 가르는 표·그래프·사료 등 자료 제시형 문항과 수행평가를 함께 챙깁니다.' },
+    science: { label: '과학', line: '과학 포인트: 개념을 일상 속 현상과 연결해 이해하고, 변인 통제·실험 그래프 분석과 계산 문항, 핵심 과학 용어로 정확히 쓰는 서술형을 단계별로 훈련합니다.' }
   };
   var CONCERN = {
-    base: { label: '기초 개념·문해력', line: '고민 맞춤: 교과서 핵심 개념과 지문 구조를 스스로 정리하는 힘부터 채우고, 틀린 문제는 ‘왜 이 답을 골랐는지’ 한 줄 오답 노트로 남겨 같은 실수를 반복하지 않게 합니다.' },
-    habit: { label: '공부 습관·루틴', line: '고민 맞춤: 주간 학습 계획표와 매 수업 시작 5분 점검으로 스스로 책상에 앉아 복습하는 루틴을 만들고, 학사 일정에 맞춘 세부 일정으로 공부 시간을 관리합니다.' },
-    inner: { label: '내신 서술형·등급', line: '고민 맞춤: 학교별 기출 유형과 수행평가 일정에 맞춰 조건부 영작·서술형 답안과 감점 요소까지 꼼꼼히 대비하고, 약점을 원인별로 분류해 재확인합니다.' },
-    csat: { label: '수능·심화 대비', line: '고민 맞춤: 고난도·킬러 문항을 원인별로 분류해 풀이 전략을 익히고, 모의고사·수능 시간 배분과 취약 단원 보완을 병행합니다.' }
+    base: { label: '기초 개념·문해력 부족', line: '고민 해결: 교과서 핵심 개념과 지문 구조를 스스로 정리하는 힘부터 채우고, 틀린 문제는 ‘왜 이 답을 골랐는지’ 한 줄 오답 노트로 남겨 같은 실수를 반복하지 않게 합니다.' },
+    habit: { label: '공부 습관·루틴 부족', line: '고민 해결: 주간 학습 계획표와 매 수업 시작 5분 점검으로 스스로 책상에 앉아 복습하는 루틴을 만들고, 학사 일정에 맞춘 세부 일정으로 공부 시간을 관리합니다.' },
+    inner: { label: '내신 서술형·등급 정체', line: '고민 해결: 학교별 기출 유형과 수행평가 일정에 맞춰 조건부 영작·서술형 답안과 감점 요소까지 꼼꼼히 대비하고, 약점을 원인별로 분류해 재확인하며 등급 정체의 원인을 끊어 냅니다.' },
+    csat: { label: '수능·심화 문항 대비', line: '고민 해결: 고난도·킬러 문항을 원인별로 분류해 풀이 전략을 익히고, 모의고사·수능 시간 배분과 취약 단원 보완을 병행합니다.' }
   };
   var FORMAT = {
     visit: { label: '방문 1:1', line: '수업 형태: 선생님이 직접 방문하는 1:1 수업으로, 학생의 풀이 습관을 가까이에서 살피고 그 자리에서 맞춤 피드백을 드립니다.' },
@@ -623,31 +660,55 @@ footer{padding:44px 24px calc(34px + env(safe-area-inset-bottom));text-align:cen
     var el = form.querySelector('input[name="' + name + '"]:checked');
     return el ? el.value : null;
   }
-  function scrollToResult(el) {
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  function pickedSubjects() {
+    var els = form.querySelectorAll('input[name="subject"]:checked');
+    var vals = [];
+    for (var i = 0; i < els.length; i++) vals.push(els[i].value);
+    vals.sort(function(a, b){ return SUBJECT_ORDER.indexOf(a) - SUBJECT_ORDER.indexOf(b); });
+    return vals;
+  }
+  function reduceMotion() {
+    return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+  function scrollTo(el, block) {
+    el.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: block || 'start' });
+  }
+  function focusField(name) {
+    var target = form.querySelector('input[name="' + name + '"]');
+    if (!target) return;
+    var fs = target.closest ? target.closest('fieldset') : null;
+    if (fs) scrollTo(fs, 'center');
+    target.focus({ preventScroll: true });
   }
 
   form.addEventListener('submit', function(e) {
     e.preventDefault();
-    var g = picked('grade'), c = picked('concern'), f = picked('format');
-    if (!g || !c || !f) {
-      hint.textContent = '세 항목을 모두 선택해 주세요.';
-      var first = !g ? 'grade' : (!c ? 'concern' : 'format');
-      var target = form.querySelector('input[name="' + first + '"]');
-      if (target) target.focus();
-      return;
-    }
+    var g = picked('grade');
+    var subs = pickedSubjects();
+    var c = picked('concern');
+    var f = picked('format');
+    if (!g) { hint.textContent = '학년을 선택해 주세요.'; focusField('grade'); return; }
+    if (!subs.length) { hint.textContent = '학습 고민이 있는 과목을 1개 이상 선택해 주세요.'; focusField('subject'); return; }
+    if (!c) { hint.textContent = '고민 원인을 선택해 주세요.'; focusField('concern'); return; }
+    if (!f) { hint.textContent = '선호하는 수업 형태를 선택해 주세요.'; focusField('format'); return; }
     hint.textContent = '';
-    titleEl.textContent = GRADE[g].label + ' · ' + CONCERN[c].label + ' · ' + FORMAT[f].label + ' 맞춤 처방';
+
+    var subLabels = subs.map(function(v){ return SUBJECTS[v].label; });
+    titleEl.textContent = GRADE[g].label + ' · ' + subLabels.join(', ') + ' · ' + CONCERN[c].label + ' · ' + FORMAT[f].label + ' 맞춤 처방';
+
     linesEl.innerHTML = '';
-    [GRADE[g].line, CONCERN[c].line, FORMAT[f].line].forEach(function(text) {
+    var lines = [GRADE[g].line];
+    subs.forEach(function(v){ lines.push(SUBJECTS[v].line); });
+    lines.push(CONCERN[c].line);
+    lines.push(FORMAT[f].line);
+    lines.forEach(function(text) {
       var li = document.createElement('li');
       li.textContent = text;
       linesEl.appendChild(li);
     });
+
     result.hidden = false;
-    scrollToResult(result);
+    scrollTo(result, 'start');
   });
 
   form.addEventListener('change', function() {
@@ -656,8 +717,9 @@ footer{padding:44px 24px calc(34px + env(safe-area-inset-bottom));text-align:cen
 
   resetBtn.addEventListener('click', function() {
     form.reset();
+    hint.textContent = '';
     result.hidden = true;
-    scrollToResult(form);
+    scrollTo(form, 'start');
   });
 })();
 </script>
