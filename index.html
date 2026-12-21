@@ -162,6 +162,35 @@ h1{font-family:Hahmlet,serif;font-size:clamp(34px,10vw,46px);line-height:1.16;le
 .diff-item .d-no{font-family:Hahmlet,serif;color:var(--gold-ink);font-size:16px}
 .diff-item p{font-size:14.5px;color:var(--ink-soft);margin-top:6px;line-height:1.6}
 
+/* 법정 안전·윤리 교육 이수 증빙 */
+.certs{margin-top:16px;background:var(--panel);border:1px solid var(--rule);border-radius:16px;padding:18px 16px 16px}
+.certs-title{font-family:Hahmlet,serif;font-size:19px;line-height:1.35;color:var(--ink);display:flex;align-items:baseline;gap:8px}
+.certs-title::before{content:"✔";font-family:Pretendard,system-ui,sans-serif;font-size:13px;color:var(--gold-ink);flex:none}
+.certs-desc{font-size:14px;color:var(--ink-soft);line-height:1.6;margin-top:8px}
+.cert-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px;margin-top:14px}
+@media (min-width:640px){.cert-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}}
+.cert-card{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.cert-open{display:block;width:100%;padding:5px;background:var(--paper);border:1px solid var(--rule);border-radius:12px;cursor:zoom-in;transition:transform .12s ease-out,border-color .15s ease,box-shadow .15s ease}
+.cert-open:hover{border-color:var(--gold-ink);box-shadow:0 6px 18px rgba(20,30,55,.12)}
+.cert-open:active{transform:scale(.98)}
+.cert-open:focus-visible{outline:3px solid var(--gold-btn);outline-offset:2px}
+.cert-frame{display:block;aspect-ratio:1/1.42;background:#fff;border-radius:8px;overflow:hidden}
+.cert-frame img{width:100%;height:100%;object-fit:contain}
+.cert-name{font-size:13.5px;font-weight:700;line-height:1.4;color:var(--ink);text-align:center;word-break:keep-all}
+.cert-org{font-size:12px;font-weight:600;line-height:1.4;color:var(--gold-ink);text-align:center;word-break:keep-all}
+.certs-hint{font-size:12.5px;color:var(--ink-soft);margin-top:12px;text-align:center}
+
+/* 수료증 확대 보기 */
+.lightbox{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:70px 16px calc(20px + env(safe-area-inset-bottom));background:rgba(9,14,24,.88)}
+.lightbox[hidden]{display:none}
+.lightbox-inner{display:flex;flex-direction:column;align-items:center;gap:10px;max-width:min(100%,560px);max-height:100%;margin:0}
+.lightbox-inner img{width:auto;height:auto;max-width:100%;max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px);object-fit:contain;border-radius:10px;background:#fff;box-shadow:0 18px 50px rgba(0,0,0,.5)}
+.lightbox-cap{font-size:14.5px;font-weight:700;line-height:1.45;color:#F4ECD9;text-align:center;word-break:keep-all}
+.lightbox-org{display:block;font-size:12.5px;font-weight:600;color:var(--gold-on-navy);margin-top:2px}
+.lightbox-close{position:fixed;top:calc(12px + env(safe-area-inset-top));right:14px;width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(232,203,126,.62);background:var(--navy);color:var(--gold-on-navy);font-family:Pretendard,system-ui,-apple-system,sans-serif;font-size:26px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.lightbox-close:active{transform:scale(.95)}
+.lightbox-close:focus-visible{outline:3px solid var(--gold-btn);outline-offset:2px}
+
 /* 지역별 가능 학교 */
 .schools{display:grid;gap:10px;margin-top:16px}
 .schools details{background:var(--panel);border-radius:14px;padding:0 16px}
@@ -564,6 +593,42 @@ footer{padding:44px 24px calc(34px + env(safe-area-inset-bottom));text-align:cen
         <p>관할 교육지원청 개인과외 교습비 기준을 준수하며, 무료 상담과 무료 모의수업으로 선생님과의 호흡을 충분히 확인한 뒤 수업을 시작할 수 있습니다.</p>
       </div>
     </div>
+
+    <div class="certs" aria-labelledby="certs-title">
+      <h3 class="certs-title" id="certs-title">법정 안전 · 윤리 교육 이수 증빙</h3>
+      <p class="certs-desc">아이의 실력만큼 안전과 신뢰를 최우선으로 생각합니다. 공공기관(한국보건복지인재원 · 서울특별시 · 경기도)의 아동학대·성범죄 예방 및 신고의무자 교육 과정을 정식 이수했습니다.</p>
+      <ul class="cert-grid">
+        <li class="cert-card">
+          <button class="cert-open" type="button" data-name="아동학대 신고의무자 · 예방교육" data-org="서울특별시 평생학습포털" aria-label="아동학대 신고의무자 · 예방교육 수료증 크게 보기">
+            <span class="cert-frame"><img src="certs/cert-3.jpg" alt="아동학대 신고의무자 · 예방교육 수료증 — 서울특별시 평생학습포털" width="793" height="1123" loading="lazy" decoding="async"></span>
+          </button>
+          <p class="cert-name">아동학대 신고의무자 · 예방교육</p>
+          <p class="cert-org">서울특별시 평생학습포털</p>
+        </li>
+        <li class="cert-card">
+          <button class="cert-open" type="button" data-name="성희롱 예방 교육" data-org="서울특별시 평생학습포털" aria-label="성희롱 예방 교육 수료증 크게 보기">
+            <span class="cert-frame"><img src="certs/cert-2.jpg" alt="성희롱 예방 교육 수료증 — 서울특별시 평생학습포털" width="793" height="1123" loading="lazy" decoding="async"></span>
+          </button>
+          <p class="cert-name">성희롱 예방 교육</p>
+          <p class="cert-org">서울특별시 평생학습포털</p>
+        </li>
+        <li class="cert-card">
+          <button class="cert-open" type="button" data-name="장애인학대 · 성범죄 예방 교육" data-org="경기도 평생학습포털 GSEEK" aria-label="장애인학대 · 성범죄 예방 교육 수료증 크게 보기">
+            <span class="cert-frame"><img src="certs/cert-4.jpg" alt="장애인학대 · 성범죄 예방 교육 수료증 — 경기도 평생학습포털 GSEEK" width="559" height="794" loading="lazy" decoding="async"></span>
+          </button>
+          <p class="cert-name">장애인학대 · 성범죄 예방 교육</p>
+          <p class="cert-org">경기도 평생학습포털 GSEEK</p>
+        </li>
+        <li class="cert-card">
+          <button class="cert-open" type="button" data-name="긴급복지지원 신고의무자 교육" data-org="한국보건복지인재원" aria-label="긴급복지지원 신고의무자 교육 수료증 크게 보기">
+            <span class="cert-frame"><img src="certs/cert-1.jpg" alt="긴급복지지원 신고의무자 교육 수료증 — 한국보건복지인재원" width="599" height="789" loading="lazy" decoding="async"></span>
+          </button>
+          <p class="cert-name">긴급복지지원 신고의무자 교육</p>
+          <p class="cert-org">한국보건복지인재원</p>
+        </li>
+      </ul>
+      <p class="certs-hint">수료증을 누르면 크게 볼 수 있습니다.</p>
+    </div>
   </section>
 
   <section class="chapter" id="fee">
@@ -717,6 +782,14 @@ footer{padding:44px 24px calc(34px + env(safe-area-inset-bottom));text-align:cen
 
   </div>
 </main>
+
+<div class="lightbox" id="cert-lightbox" role="dialog" aria-modal="true" aria-labelledby="cert-lightbox-cap" hidden>
+  <button class="lightbox-close" type="button" aria-label="수료증 확대 보기 닫기">×</button>
+  <figure class="lightbox-inner">
+    <img id="cert-lightbox-img" src="emblem.png" alt="수료증">
+    <figcaption class="lightbox-cap" id="cert-lightbox-cap"><span id="cert-lightbox-name"></span><span class="lightbox-org" id="cert-lightbox-org"></span></figcaption>
+  </figure>
+</div>
 <script>
 (function(){
   var form = document.getElementById('quiz-form');
@@ -847,6 +920,46 @@ footer{padding:44px 24px calc(34px + env(safe-area-inset-bottom));text-align:cen
   }, { rootMargin: '-18% 0px -72% 0px', threshold: 0 });
   ids.forEach(function(id){ io.observe(document.getElementById(id)); });
   setCurrent(ids[0]);
+})();
+</script>
+<script>
+(function(){
+  var lb = document.getElementById('cert-lightbox');
+  if (!lb) return;
+  var lbImg = document.getElementById('cert-lightbox-img');
+  var lbName = document.getElementById('cert-lightbox-name');
+  var lbOrg = document.getElementById('cert-lightbox-org');
+  var closeBtn = lb.querySelector('.lightbox-close');
+  var lastFocus = null;
+
+  function openLightbox(btn){
+    var img = btn.querySelector('img');
+    if (!img) return;
+    lastFocus = btn;
+    lbImg.src = img.getAttribute('src');
+    lbImg.alt = img.alt;
+    lbName.textContent = btn.getAttribute('data-name') || '';
+    lbOrg.textContent = btn.getAttribute('data-org') || '';
+    lb.hidden = false;
+    document.body.style.overflow = 'hidden';
+    closeBtn.focus();
+  }
+  function closeLightbox(){
+    if (lb.hidden) return;
+    lb.hidden = true;
+    document.body.style.overflow = '';
+    lbImg.src = 'emblem.png';
+    if (lastFocus) lastFocus.focus();
+  }
+
+  document.addEventListener('click', function(e){
+    var btn = e.target.closest ? e.target.closest('.cert-open') : null;
+    if (btn) { openLightbox(btn); return; }
+    if (!lb.hidden && (e.target === lb || (e.target.closest && e.target.closest('.lightbox-close')))) closeLightbox();
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' || e.key === 'Esc') closeLightbox();
+  });
 })();
 </script>
 </body>
